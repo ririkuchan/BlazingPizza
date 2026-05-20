@@ -1,0 +1,33 @@
+﻿@page "/"
+@inject PizzaService PizzaService
+
+<PageTitle>Blazing Pizza</PageTitle>
+
+<div class="main">
+    <h1>Blazing Pizza</h1>
+    <ul class="pizza-cards">
+        @if (specials != null)
+        {
+            @foreach (var special in specials)
+            {
+                <li style="background-image: url('@special.ImageUrl')">
+                    <div class="pizza-info">
+                        <span class="title">@special.Name</span>
+                        @special.Description
+                        @* 課題条件1: 通貨を日本の「¥」に変更 *@
+                        <span class="price">¥@special.BasePrice.ToString("N0")</span>
+                    </div>
+                </li>
+            }
+        }
+    </ul>
+</div>
+
+@code {
+    private PizzaSpecial[]? specials;
+
+    protected override async Task OnInitializedAsync()
+    {
+        specials = await PizzaService.GetSpecialsAsync();
+    }
+}
